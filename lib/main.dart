@@ -4,8 +4,8 @@ import 'package:nutrition_app/di/di_manager.dart';
 import 'package:nutrition_app/domain/usecases/auth/login_data.dart';
 import 'package:nutrition_app/repo/local/local_repository.dart';
 import 'package:nutrition_app/repo/remote/rest_repository.dart';
-import 'package:nutrition_app/ui/screens/auth/auth_view.dart';
-import 'package:nutrition_app/ui/screens/home/main_screen.dart';
+import 'package:nutrition_app/ui/screens/auth/view.dart';
+import 'package:nutrition_app/ui/screens/home/view.dart';
 import 'package:nutrition_app/ui/services/snackbar_service.dart';
 import 'package:provider/provider.dart';
 
