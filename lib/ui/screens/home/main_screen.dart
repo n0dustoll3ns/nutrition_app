@@ -3,14 +3,14 @@ import 'package:provider/provider.dart';
 import 'package:nutrition_app/di/di_manager.dart';
 import 'package:nutrition_app/ui/services/snackbar_service.dart';
 
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  State<HomeView> createState() => _HomeViewState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _HomeViewState extends State<HomeView> {
   int _selectedIndex = 0;
 
   static const List<Widget> _widgetOptions = <Widget>[
@@ -43,35 +43,15 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Nutrition App'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _handleLogout,
-            tooltip: 'Выйти',
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.logout), onPressed: _handleLogout, tooltip: 'Выйти')],
       ),
-      body: Center(
-        child: _widgetOptions.elementAt(_selectedIndex),
-      ),
+      body: Center(child: _widgetOptions.elementAt(_selectedIndex)),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Главная',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.restaurant),
-            label: 'Дневник',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.fastfood),
-            label: 'Продукты',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Профиль',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Главная'),
+          BottomNavigationBarItem(icon: Icon(Icons.restaurant), label: 'Дневник'),
+          BottomNavigationBarItem(icon: Icon(Icons.fastfood), label: 'Продукты'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Профиль'),
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: Theme.of(context).colorScheme.primary,
@@ -86,35 +66,20 @@ class PlaceholderWidget extends StatelessWidget {
   final String title;
   final IconData icon;
 
-  const PlaceholderWidget({
-    super.key,
-    required this.title,
-    required this.icon,
-  });
+  const PlaceholderWidget({super.key, required this.title, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          icon,
-          size: 64,
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
-        ),
+        Icon(icon, size: 64, color: Theme.of(context).colorScheme.primary.withOpacity(0.5)),
         const SizedBox(height: 16),
-        Text(
-          title,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
+        Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 8),
         Text(
           'Этот раздел находится в разработке',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
-          ),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7)),
         ),
       ],
     );

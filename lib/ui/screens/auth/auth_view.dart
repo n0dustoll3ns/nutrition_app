@@ -13,44 +13,41 @@ class AuthView extends StatefulWidget {
 class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final _formKey = GlobalKey<FormState>();
-  
+
   // Поля для входа
   String _loginEmail = '';
   String _loginPassword = '';
-  
+
   // Поля для регистрации
   String _registerEmail = '';
   String _registerPassword = '';
   String _registerFirstName = '';
   String _registerLastName = '';
   String _confirmPassword = '';
-  
+
   bool _isLoading = false;
-  
+
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
   }
-  
+
   @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
   }
-  
+
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() => _isLoading = true);
-    
+
     try {
       final diManager = context.read<DIManager>();
-      await diManager.authUseCase.login(
-        username: _loginEmail,
-        password: _loginPassword,
-      );
-      
+      await diManager.authUseCase.login(username: _loginEmail, password: _loginPassword);
+
       // Успешный вход - переход произойдет автоматически через authState
     } catch (e) {
       if (mounted) {
@@ -63,10 +60,10 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
       }
     }
   }
-  
+
   Future<void> _handleRegister() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     if (_registerPassword != _confirmPassword) {
       if (mounted) {
         final snackBarService = context.read<SnackBarService>();
@@ -74,9 +71,9 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
       }
       return;
     }
-    
+
     setState(() => _isLoading = true);
-    
+
     try {
       final diManager = context.read<DIManager>();
       await diManager.authUseCase.register(
@@ -85,7 +82,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
         firstName: _registerFirstName,
         lastName: _registerLastName,
       );
-      
+
       // Успешная регистрация - переход произойдет автоматически через authState
     } catch (e) {
       if (mounted) {
@@ -98,7 +95,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
       }
     }
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -110,37 +107,22 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
               const SizedBox(height: 40),
               Text(
                 'Nutrition App',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
               ),
               const SizedBox(height: 8),
               Text(
                 'Следите за своим питанием',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 32),
-              Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceVariant,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: TabBar(
-                  controller: _tabController,
-                  indicator: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  labelColor: Theme.of(context).colorScheme.onPrimary,
-                  unselectedLabelColor: Theme.of(context).colorScheme.onSurfaceVariant,
-                  tabs: const [
-                    Tab(text: 'Вход'),
-                    Tab(text: 'Регистрация'),
-                  ],
-                ),
+              TabBar(
+                controller: _tabController,
+                tabs: const [
+                  Tab(text: 'Вход'),
+                  Tab(text: 'Регистрация'),
+                ],
               ),
               const SizedBox(height: 24),
               Expanded(
@@ -160,7 +142,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
       ),
     );
   }
-  
+
   Widget _buildLoginForm() {
     return Form(
       key: _formKey,
@@ -168,11 +150,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
         child: Column(
           children: [
             TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.email),
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email), border: OutlineInputBorder()),
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -188,11 +166,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
             ),
             const SizedBox(height: 16),
             TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'Пароль',
-                prefixIcon: Icon(Icons.lock),
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Пароль', prefixIcon: Icon(Icons.lock), border: OutlineInputBorder()),
               obscureText: true,
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -211,15 +185,9 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _handleLogin,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
+                style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
                 child: _isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
                     : const Text('Войти', style: TextStyle(fontSize: 16)),
               ),
             ),
@@ -237,7 +205,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
       ),
     );
   }
-  
+
   Widget _buildRegisterForm() {
     return Form(
       key: _formKey,
@@ -248,11 +216,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
               children: [
                 Expanded(
                   child: TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Имя',
-                      prefixIcon: Icon(Icons.person),
-                      border: OutlineInputBorder(),
-                    ),
+                    decoration: const InputDecoration(labelText: 'Имя', prefixIcon: Icon(Icons.person), border: OutlineInputBorder()),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Введите имя';
@@ -266,11 +230,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
                 const SizedBox(width: 16),
                 Expanded(
                   child: TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Фамилия',
-                      prefixIcon: Icon(Icons.person_outline),
-                      border: OutlineInputBorder(),
-                    ),
+                    decoration: const InputDecoration(labelText: 'Фамилия', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder()),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Введите фамилию';
@@ -285,11 +245,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
             ),
             const SizedBox(height: 16),
             TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.email),
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email), border: OutlineInputBorder()),
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -305,11 +261,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
             ),
             const SizedBox(height: 16),
             TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'Пароль',
-                prefixIcon: Icon(Icons.lock),
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Пароль', prefixIcon: Icon(Icons.lock), border: OutlineInputBorder()),
               obscureText: true,
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -325,11 +277,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
             ),
             const SizedBox(height: 16),
             TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'Подтвердите пароль',
-                prefixIcon: Icon(Icons.lock_outline),
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Подтвердите пароль', prefixIcon: Icon(Icons.lock_outline), border: OutlineInputBorder()),
               obscureText: true,
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -345,24 +293,16 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _handleRegister,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
+                style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
                 child: _isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
                     : const Text('Зарегистрироваться', style: TextStyle(fontSize: 16)),
               ),
             ),
             const SizedBox(height: 16),
             Text(
               'Регистрируясь, вы соглашаетесь с условиями использования',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
           ],
