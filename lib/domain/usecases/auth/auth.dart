@@ -7,7 +7,7 @@ import 'package:nutrition_app/repo/local/authorized_user_repo_extension.dart';
 import 'package:nutrition_app/repo/remote/extends/auth_extend.dart';
 
 class AuthUseCase {
-  final DiManager diManager;
+  final DIManager diManager;
 
   AuthUseCase(this.diManager) {
     _init();
