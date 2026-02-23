@@ -116,6 +116,12 @@ class AuthViewModel with ChangeNotifier {
     if (value.length < 6) {
       return 'Пароль должен быть не менее 6 символов';
     }
+    if (!value.contains(RegExp(r'[A-Z]'))) {
+      return 'Пароль должен содержать хотя бы одну заглавную букву';
+    }
+    if (!value.contains(RegExp(r'[!@#\$%^&*(),.?"{}|<>]'))) {
+      return 'Пароль должен содержать хотя бы один специальный символ (!@#\$%^&* и т.д.)';
+    }
     return null;
   }
 

@@ -6,7 +6,7 @@ sealed class IRestConfig {
 
 class DevRestConfig extends IRestConfig {
   @override
-  String get url => 'http://localhost:8083';
+  String get url => 'http://localhost:8080';
 
   const DevRestConfig();
 }

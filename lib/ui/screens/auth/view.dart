@@ -84,6 +84,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
     return Form(
       key: _loginFormKey,
       child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 5),
         child: Column(
           children: [
             TextFormField(
@@ -124,6 +125,7 @@ class _AuthViewState extends State<AuthView> with SingleTickerProviderStateMixin
     return Form(
       key: _registerFormKey,
       child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 5),
         child: Column(
           children: [
             Row(

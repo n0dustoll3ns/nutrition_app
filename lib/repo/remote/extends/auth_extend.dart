@@ -6,21 +6,11 @@ import 'package:nutrition_app/repo/remote/rest_repository.dart';
 
 extension AuthExt on RestRepository {
   // Регистрация нового пользователя
-  Future<TokensResponse> register({
-    required String email,
-    required String password,
-    required String firstName,
-    required String lastName,
-  }) async {
+  Future<TokensResponse> register({required String email, required String password, required String firstName, required String lastName}) async {
     final res = await postRequest(
       url: '/api/v1/auth/register',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
-      body: {
-        'email': email,
-        'password': password,
-        'first_name': firstName,
-        'last_name': lastName,
-      },
+      body: {'email': email, 'password': password, 'first_name': firstName, 'last_name': lastName},
     );
     if (res == null) throw Exception('Не удалось зарегистрироваться');
     try {
@@ -31,10 +21,7 @@ extension AuthExt on RestRepository {
   }
 
   // Вход в систему
-  Future<TokensResponse> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<TokensResponse> login({required String email, required String password}) async {
     final res = await postRequest(
       url: '/api/v1/auth/login',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
@@ -50,14 +37,7 @@ extension AuthExt on RestRepository {
 
   // Выход из системы
   Future<void> logout() async {
-    final res = await postRequest(
-      url: '/api/v1/auth/logout',
-      headers: Map.fromEntries([
-        headerAcceptAll,
-        headerAuthToken,
-        headerContentJson,
-      ]),
-    );
+    final res = await postRequest(url: '/api/v1/auth/logout', headers: Map.fromEntries([headerAcceptAll, headerAuthToken, headerContentJson]));
     if (res == null) throw Exception('Не удалось выйти из системы');
   }
 
@@ -83,15 +63,11 @@ extension AuthExt on RestRepository {
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
       body: {'email': email},
     );
-    if (res == null)
-      throw Exception('Не удалось отправить запрос на сброс пароля');
+    if (res == null) throw Exception('Не удалось отправить запрос на сброс пароля');
   }
 
   // Подтверждение сброса пароля
-  Future<void> confirmPasswordReset({
-    required String token,
-    required String newPassword,
-  }) async {
+  Future<void> confirmPasswordReset({required String token, required String newPassword}) async {
     final res = await postRequest(
       url: '/api/v1/auth/password-reset-confirm',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
@@ -102,18 +78,12 @@ extension AuthExt on RestRepository {
 
   // Получение информации о текущем пользователе
   Future<User> getCurrentUser() async {
-    final res = await getRequest(
-      url: '/api/v1/protected/me',
-      headers: Map.fromEntries([headerAcceptAll, headerAuthToken]),
-    );
-    if (res == null)
-      throw Exception('Не удалось получить информацию о пользователе');
+    final res = await getRequest(url: '/api/v1/protected/me', headers: Map.fromEntries([headerAcceptAll, headerAuthToken]));
+    if (res == null) throw Exception('Не удалось получить информацию о пользователе');
     try {
       return User.fromJson(jsonDecode(res));
     } catch (e) {
-      throw Exception(
-        'Ошибка при получении информации о пользователе: ${e.toString()}',
-      );
+      throw Exception('Ошибка при получении информации о пользователе: ${e.toString()}');
     }
   }
 }
