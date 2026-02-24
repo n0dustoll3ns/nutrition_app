@@ -13,7 +13,7 @@ class AuthUseCase {
     _init();
   }
 
-  ValueNotifier<AuthState> authState = ValueNotifier(AuthStateLoading(loginData: LoginData.empty()));
+  final ValueNotifier<AuthState> authState = ValueNotifier(AuthStateLoading(loginData: LoginData.empty()));
   LoginData get loginData => authState.value.loginData;
 
   Future<void> _init() async {
@@ -40,16 +40,26 @@ class AuthUseCase {
     return LoginData(bearerToken: tokens.accessToken, additionalProp2: tokens.refreshToken, additionalProp3: '');
   }
 
-  Future<void> login({required String username, required String password}) async {
-    final tokens = await diManager.remoteRepository.login(email: username, password: password);
-    final loginData = _tokensToLoginData(tokens);
-    await setLoginData(loginData);
+  Future<bool> login({required String username, required String password}) async {
+    try {
+      final tokens = await diManager.remoteRepository.login(email: username, password: password);
+      final loginData = _tokensToLoginData(tokens);
+      await setLoginData(loginData);
+      return true;
+    } catch (e) {
+      rethrow;
+    }
   }
 
-  Future<void> register({required String email, required String password, required String firstName, required String lastName}) async {
-    final tokens = await diManager.remoteRepository.register(email: email, password: password, firstName: firstName, lastName: lastName);
-    final loginData = _tokensToLoginData(tokens);
-    await setLoginData(loginData);
+  Future<bool> register({required String email, required String password, required String firstName, required String lastName}) async {
+    try {
+      final tokens = await diManager.remoteRepository.register(email: email, password: password, firstName: firstName, lastName: lastName);
+      final loginData = _tokensToLoginData(tokens);
+      await setLoginData(loginData);
+      return true;
+    } catch (e) {
+      rethrow;
+    }
   }
 
   Future<void> logout() async {

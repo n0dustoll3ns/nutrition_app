@@ -14,7 +14,7 @@ extension AuthExt on RestRepository {
     );
     if (res == null) throw Exception('Не удалось зарегистрироваться');
     try {
-      return TokensResponse.fromJson(jsonDecode(res));
+      return TokensResponse.fromJson(jsonDecode(res)['tokens']);
     } catch (e) {
       throw Exception('Ошибка при регистрации: ${e.toString()}');
     }
@@ -29,7 +29,7 @@ extension AuthExt on RestRepository {
     );
     if (res == null) throw Exception('Не удалось войти в систему');
     try {
-      return TokensResponse.fromJson(jsonDecode(res));
+      return TokensResponse.fromJson(jsonDecode(res)['tokens']);
     } catch (e) {
       throw Exception('Ошибка при входе: ${e.toString()}');
     }
@@ -50,7 +50,7 @@ extension AuthExt on RestRepository {
     );
     if (res == null) throw Exception('Не удалось обновить токен');
     try {
-      return TokensResponse.fromJson(jsonDecode(res));
+      return TokensResponse.fromJson(jsonDecode(res)['tokens']);
     } catch (e) {
       throw Exception('Ошибка при обновлении токена: ${e.toString()}');
     }

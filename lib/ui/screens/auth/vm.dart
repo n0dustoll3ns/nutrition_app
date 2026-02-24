@@ -146,8 +146,15 @@ class AuthViewModel with ChangeNotifier {
     setLoading(true);
 
     try {
-      await diManager.authUseCase.login(username: _loginEmail, password: _loginPassword);
-      // Успешный вход - переход произойдет автоматически через authState
+      final success = await diManager.authUseCase.login(username: _loginEmail, password: _loginPassword);
+      
+      if (success) {
+        // Показываем уведомление об успешном входе
+        diManager.snackBarService.showSuccess('Вход выполнен успешно!');
+        
+        // Очищаем поля входа после успешного входа
+        clearLoginFields();
+      }
     } catch (e) {
       diManager.snackBarService.showError('Ошибка входа: ${e.toString()}');
     } finally {
@@ -177,13 +184,20 @@ class AuthViewModel with ChangeNotifier {
     setLoading(true);
 
     try {
-      await diManager.authUseCase.register(
+      final success = await diManager.authUseCase.register(
         email: _registerEmail,
         password: _registerPassword,
         firstName: _registerFirstName,
         lastName: _registerLastName,
       );
-      // Успешная регистрация - переход произойдет автоматически через authState
+      
+      if (success) {
+        // Показываем уведомление об успешной регистрации и автоматическом входе
+        diManager.snackBarService.showSuccess('Регистрация успешна! Вы автоматически вошли в систему.');
+        
+        // Очищаем поля регистрации после успешной регистрации
+        clearRegisterFields();
+      }
     } catch (e) {
       diManager.snackBarService.showError('Ошибка регистрации: ${e.toString()}');
     } finally {
