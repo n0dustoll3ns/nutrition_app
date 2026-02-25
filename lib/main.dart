@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nested/nested.dart';
 import 'package:nutrition_app/configuration/model/rest_config.dart';
 import 'package:nutrition_app/di/di_manager.dart';
 import 'package:nutrition_app/domain/usecases/auth/login_data.dart';
@@ -18,7 +19,7 @@ class MainApp extends StatelessWidget {
 
   final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
-  get _services {
+  List<SingleChildStatelessWidget> get _services {
     final localRepository = LocalRepository();
     final remoteRepo = RestRepository(config: DevRestConfig());
     final snackBarService = SnackBarService(_scaffoldMessengerKey);
