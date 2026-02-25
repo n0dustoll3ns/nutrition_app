@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:nutrition_app/ui/screens/home/vm.dart';
+import 'package:nutrition_app/ui/screens/diary/view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -16,7 +17,7 @@ class HomeView extends StatelessWidget {
               title: const Text('Nutrition App'),
               actions: [IconButton(icon: const Icon(Icons.logout), onPressed: viewModel.handleLogout, tooltip: 'Выйти')],
             ),
-            body: Center(child: _buildWidgetForIndex(viewModel.selectedIndex)),
+            body: _buildWidgetForIndex(viewModel.selectedIndex),
             bottomNavigationBar: BottomNavigationBar(
               items: HomeViewModel.navigationOptions.map((option) {
                 return BottomNavigationBarItem(icon: Icon(option['icon'] as IconData), label: option['label'] as String);
@@ -33,8 +34,18 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildWidgetForIndex(int index) {
-    final option = HomeViewModel.navigationOptions[index];
-    return PlaceholderWidget(title: option['label'] as String, icon: option['icon'] as IconData);
+    switch (index) {
+      case 0: // Главная
+        return PlaceholderWidget(title: 'Главная', icon: Icons.home);
+      case 1: // Дневник питания
+        return const DiaryView();
+      case 2: // Продукты
+        return PlaceholderWidget(title: 'Продукты', icon: Icons.fastfood);
+      case 3: // Профиль
+        return PlaceholderWidget(title: 'Профиль', icon: Icons.person);
+      default:
+        return PlaceholderWidget(title: 'Неизвестный раздел', icon: Icons.error);
+    }
   }
 }
 

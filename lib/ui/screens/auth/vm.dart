@@ -78,9 +78,9 @@ class AuthViewModel with ChangeNotifier {
     if (value == null || value.isEmpty) {
       return 'Введите пароль';
     }
-    if (value.length < 6) {
-      return 'Пароль должен быть не менее 6 символов';
-    }
+    // if (value.length < 6) {
+    //   return 'Пароль должен быть не менее 6 символов';
+    // }
     return null;
   }
 
@@ -147,11 +147,11 @@ class AuthViewModel with ChangeNotifier {
 
     try {
       final success = await diManager.authUseCase.login(username: _loginEmail, password: _loginPassword);
-      
+
       if (success) {
         // Показываем уведомление об успешном входе
         diManager.snackBarService.showSuccess('Вход выполнен успешно!');
-        
+
         // Очищаем поля входа после успешного входа
         clearLoginFields();
       }
@@ -190,11 +190,11 @@ class AuthViewModel with ChangeNotifier {
         firstName: _registerFirstName,
         lastName: _registerLastName,
       );
-      
+
       if (success) {
         // Показываем уведомление об успешной регистрации и автоматическом входе
         diManager.snackBarService.showSuccess('Регистрация успешна! Вы автоматически вошли в систему.');
-        
+
         // Очищаем поля регистрации после успешной регистрации
         clearRegisterFields();
       }
