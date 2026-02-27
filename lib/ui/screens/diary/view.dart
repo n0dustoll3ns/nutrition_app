@@ -4,6 +4,7 @@ import 'package:nutrition_app/ui/screens/diary/vm.dart';
 import 'package:nutrition_app/ui/screens/diary/widgets/date_selector.dart';
 import 'package:nutrition_app/ui/screens/diary/widgets/nutrition_summary.dart';
 import 'package:nutrition_app/ui/screens/diary/widgets/meal_section.dart';
+import 'package:nutrition_app/ui/screens/add_product/view.dart';
 
 class DiaryView extends StatefulWidget {
   const DiaryView({super.key});
@@ -186,18 +187,13 @@ class _DiaryViewState extends State<DiaryView> {
   }
 
   void _showAddEntryDialog(BuildContext context, DiaryViewModel viewModel, {String? mealType}) {
-    // TODO: Заменить на полноценный экран добавления записи
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Добавить запись'),
-        content: const Text('Экран добавления записи будет реализован позже.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
-          ),
-        ],
+    // Открываем экран добавления продуктов
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddProductView(
+          selectedDate: viewModel.selectedDate,
+        ),
       ),
     );
   }
