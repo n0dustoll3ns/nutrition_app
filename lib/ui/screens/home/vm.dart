@@ -7,7 +7,7 @@ class HomeViewModel with ChangeNotifier {
   HomeViewModel({required this.diManager});
 
   // Состояние выбранного индекса навигации
-  int _selectedIndex = 0;
+  int _selectedIndex = 1;
   int get selectedIndex => _selectedIndex;
 
   void setSelectedIndex(int index) {

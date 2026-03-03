@@ -9,8 +9,14 @@ class DIManager with ChangeNotifier {
   final LocalRepository localRepository;
   final RestRepository remoteRepository;
   final SnackBarService snackBarService;
+  late final AuthUseCase authUseCase;
 
-  DIManager({required this.localRepository, required this.remoteRepository, required this.snackBarService});
-
-  late final AuthUseCase authUseCase = AuthUseCase(this);
+  DIManager({required this.localRepository, required this.remoteRepository, required this.snackBarService}) {
+    authUseCase = AuthUseCase(this);
+    
+    // Устанавливаем callback для обновления токена
+    remoteRepository.setOnTokenRefreshCallback(() async {
+      await authUseCase.refreshToken();
+    });
+  }
 }
