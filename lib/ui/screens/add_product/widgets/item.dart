@@ -1,25 +1,18 @@
-import 'package:flutter/material.dart';
-import 'package:nutrition_app/ui/screens/add_product/models/portion.dart';
+part of '../view.dart';
 
-class ProductListItem extends StatefulWidget {
+class _Item extends StatefulWidget {
   final ProductDisplayItem product;
   final bool isAdding;
   final VoidCallback onQuickAdd;
   final Function(double, String) onAddWithAmount;
 
-  const ProductListItem({
-    super.key,
-    required this.product,
-    required this.isAdding,
-    required this.onQuickAdd,
-    required this.onAddWithAmount,
-  });
+  const _Item({required this.product, required this.isAdding, required this.onQuickAdd, required this.onAddWithAmount});
 
   @override
-  State<ProductListItem> createState() => _ProductListItemState();
+  State<_Item> createState() => _ItemState();
 }
 
-class _ProductListItemState extends State<ProductListItem> {
+class _ItemState extends State<_Item> {
   bool _isExpanded = false;
   final TextEditingController _amountController = TextEditingController();
   String _selectedUnit = 'g';
@@ -71,7 +64,7 @@ class _ProductListItemState extends State<ProductListItem> {
   Map<String, double> _calculateCustomMacronutrients() {
     final ratio = _customAmount / 100.0; // Базовое количество - 100г
     final standardMacros = widget.product.macronutrients;
-    
+
     return {
       'calories': (standardMacros['calories'] ?? 0) * ratio,
       'protein': (standardMacros['protein'] ?? 0) * ratio,
@@ -91,7 +84,7 @@ class _ProductListItemState extends State<ProductListItem> {
           children: [
             // Основная строка продукта
             _buildMainRow(context),
-            
+
             // Расширенная область для ввода количества
             if (_isExpanded) _buildExpandedArea(context),
           ],
@@ -102,15 +95,13 @@ class _ProductListItemState extends State<ProductListItem> {
 
   Widget _buildMainRow(BuildContext context) {
     final standardMacros = widget.product.macronutrients;
-    
+
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       leading: _buildProductIcon(context),
       title: Text(
         widget.product.name,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w500,
-            ),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -125,16 +116,12 @@ class _ProductListItemState extends State<ProductListItem> {
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        color: widget.product.isRecipe
-            ? Theme.of(context).colorScheme.secondaryContainer
-            : Theme.of(context).colorScheme.primaryContainer,
+        color: widget.product.isRecipe ? Theme.of(context).colorScheme.secondaryContainer : Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(
         widget.product.isRecipe ? Icons.restaurant : Icons.fastfood,
-        color: widget.product.isRecipe
-            ? Theme.of(context).colorScheme.onSecondaryContainer
-            : Theme.of(context).colorScheme.onPrimaryContainer,
+        color: widget.product.isRecipe ? Theme.of(context).colorScheme.onSecondaryContainer : Theme.of(context).colorScheme.onPrimaryContainer,
         size: 20,
       ),
     );
@@ -147,9 +134,7 @@ class _ProductListItemState extends State<ProductListItem> {
         Text(
           '${widget.product.standardPortion.label} • '
           '${macros['calories']?.toStringAsFixed(0) ?? '0'} ккал',
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 2),
         Row(
@@ -168,27 +153,17 @@ class _ProductListItemState extends State<ProductListItem> {
   Widget _buildMacroChip(BuildContext context, String label, double value) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant,
-        borderRadius: BorderRadius.circular(4),
-      ),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceVariant, borderRadius: BorderRadius.circular(4)),
       child: Text(
         '$label ${value.toStringAsFixed(1)}г',
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              fontSize: 10,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant),
       ),
     );
   }
 
   Widget _buildActionButtons(BuildContext context) {
     if (widget.isAdding) {
-      return const SizedBox(
-        width: 24,
-        height: 24,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      );
+      return const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2));
     }
 
     return Row(
@@ -199,10 +174,7 @@ class _ProductListItemState extends State<ProductListItem> {
           onPressed: _toggleExpanded,
           iconSize: 20,
           padding: EdgeInsets.zero,
-          constraints: const BoxConstraints(
-            minWidth: 36,
-            minHeight: 36,
-          ),
+          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
           tooltip: 'Добавить с выбором количества',
         ),
       ],
@@ -211,14 +183,14 @@ class _ProductListItemState extends State<ProductListItem> {
 
   Widget _buildExpandedArea(BuildContext context) {
     final customMacros = _calculateCustomMacronutrients();
-    
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
         children: [
           const Divider(),
           const SizedBox(height: 12),
-          
+
           // Ввод количества
           Row(
             children: [
@@ -227,9 +199,7 @@ class _ProductListItemState extends State<ProductListItem> {
                   controller: _amountController,
                   decoration: InputDecoration(
                     labelText: 'Количество',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     suffixText: _selectedUnit,
                   ),
                   keyboardType: TextInputType.number,
@@ -238,12 +208,7 @@ class _ProductListItemState extends State<ProductListItem> {
               const SizedBox(width: 12),
               DropdownButton<String>(
                 value: _selectedUnit,
-                items: ['g', 'ml', 'kg', 'l', 'шт']
-                    .map((unit) => DropdownMenuItem(
-                          value: unit,
-                          child: Text(unit),
-                        ))
-                    .toList(),
+                items: ['g', 'ml', 'kg', 'l', 'шт'].map((unit) => DropdownMenuItem(value: unit, child: Text(unit))).toList(),
                 onChanged: (value) {
                   if (value != null) {
                     setState(() {
@@ -254,25 +219,17 @@ class _ProductListItemState extends State<ProductListItem> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 12),
-          
+
           // Информация о добавляемых КБЖУ
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3), borderRadius: BorderRadius.circular(8)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Будет добавлено:',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
+                Text('Будет добавлено:', style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w500)),
                 const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -286,24 +243,18 @@ class _ProductListItemState extends State<ProductListItem> {
               ],
             ),
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // Кнопки действий
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
-                  onPressed: _toggleExpanded,
-                  child: const Text('Отмена'),
-                ),
+                child: OutlinedButton(onPressed: _toggleExpanded, child: const Text('Отмена')),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: ElevatedButton(
-                  onPressed: _addWithCustomAmount,
-                  child: const Text('Добавить'),
-                ),
+                child: ElevatedButton(onPressed: _addWithCustomAmount, child: const Text('Добавить')),
               ),
             ],
           ),
@@ -315,18 +266,11 @@ class _ProductListItemState extends State<ProductListItem> {
   Widget _buildMacroInfoItem(BuildContext context, String label, double value, String unit) {
     return Column(
       children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-        ),
+        Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 4),
         Text(
           '${value.toStringAsFixed(value < 1 ? 1 : 0)}$unit',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
       ],
     );

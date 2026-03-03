@@ -74,10 +74,10 @@ $resultStr
 
   @override
   Future<String?> postRequest({required String url, Map<String, String>? headers, Map<String, dynamic>? body, int requestTimeout = 30}) async {
-      final res = await http.post(Uri.parse('$baseApiUrl$url'), headers: headers, body: jsonEncode(body)).timeout(Duration(seconds: requestTimeout));
+    final res = await http.post(Uri.parse('$baseApiUrl$url'), headers: headers, body: jsonEncode(body)).timeout(Duration(seconds: requestTimeout));
 
-      final resultStr = utf8.decode(res.bodyBytes);
-      log('''
+    final resultStr = utf8.decode(res.bodyBytes);
+    log('''
 POST
 $url
 $body
@@ -86,10 +86,10 @@ ${res.statusCode}
 $resultStr
     ''');
 
-      if (res.statusCode < 200 || res.statusCode > 204) {
-        throw _apiErrorFromJson(resultStr, res.statusCode);
-      }
-      return resultStr;
+    if (res.statusCode < 200 || res.statusCode > 204) {
+      throw _apiErrorFromJson(resultStr, res.statusCode);
+    }
+    return resultStr;
   }
 
   @override

@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:nutrition_app/ui/screens/add_product/models/portion.dart';
 import 'package:provider/provider.dart';
 import 'package:nutrition_app/di/di_manager.dart';
 import 'package:nutrition_app/ui/screens/add_product/vm.dart';
 import 'package:nutrition_app/ui/screens/add_product/widgets/compact_summary.dart';
 import 'package:nutrition_app/ui/screens/add_product/widgets/meal_type_selector.dart';
-import 'package:nutrition_app/ui/screens/add_product/widgets/product_list_item.dart';
 import 'package:nutrition_app/ui/screens/add_product/widgets/search_field.dart';
+
+part 'widgets/item.dart';
 
 class AddProductView extends StatefulWidget {
   final DateTime selectedDate;
 
-  const AddProductView({
-    super.key,
-    required this.selectedDate,
-  });
+  const AddProductView({super.key, required this.selectedDate});
 
   @override
   State<AddProductView> createState() => _AddProductViewState();
@@ -32,17 +31,11 @@ class _AddProductViewState extends State<AddProductView> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => AddProductViewModel(
-        diManager: context.read<DIManager>(),
-        selectedDate: widget.selectedDate,
-      ),
+      create: (context) => AddProductViewModel(diManager: context.read<DIManager>(), selectedDate: widget.selectedDate),
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Добавить продукт'),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
+          leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.pop(context)),
         ),
         body: Consumer<AddProductViewModel>(
           builder: (context, viewModel, child) {
@@ -55,7 +48,7 @@ class _AddProductViewState extends State<AddProductView> {
 
   Widget _buildBody(BuildContext context, AddProductViewModel viewModel) {
     final isWideScreen = MediaQuery.of(context).size.width > 600;
-    
+
     if (isWideScreen) {
       return _buildWideLayout(context, viewModel);
     } else {
@@ -67,10 +60,7 @@ class _AddProductViewState extends State<AddProductView> {
     return Column(
       children: [
         // Компактная сводка дня
-        CompactDaySummary(
-          summary: viewModel.daySummary,
-          isLoading: viewModel.isLoadingSummary,
-        ),
+        CompactDaySummary(summary: viewModel.daySummary, isLoading: viewModel.isLoadingSummary),
 
         // Выбор приема пищи
         MealTypeSelector(
@@ -92,9 +82,7 @@ class _AddProductViewState extends State<AddProductView> {
         ),
 
         // Результаты поиска или сообщения
-        Expanded(
-          child: _buildSearchResults(context, viewModel),
-        ),
+        Expanded(child: _buildSearchResults(context, viewModel)),
       ],
     );
   }
@@ -107,20 +95,12 @@ class _AddProductViewState extends State<AddProductView> {
         Container(
           width: 300,
           decoration: BoxDecoration(
-            border: Border(
-              right: BorderSide(
-                color: Theme.of(context).dividerColor,
-                width: 1,
-              ),
-            ),
+            border: Border(right: BorderSide(color: Theme.of(context).dividerColor, width: 1)),
           ),
           child: Column(
             children: [
               // Компактная сводка дня
-              CompactDaySummary(
-                summary: viewModel.daySummary,
-                isLoading: viewModel.isLoadingSummary,
-              ),
+              CompactDaySummary(summary: viewModel.daySummary, isLoading: viewModel.isLoadingSummary),
 
               // Выбор приема пищи
               MealTypeSelector(
@@ -149,9 +129,7 @@ class _AddProductViewState extends State<AddProductView> {
               ),
 
               // Результаты поиска
-              Expanded(
-                child: _buildSearchResults(context, viewModel),
-              ),
+              Expanded(child: _buildSearchResults(context, viewModel)),
             ],
           ),
         ),
@@ -185,7 +163,7 @@ class _AddProductViewState extends State<AddProductView> {
       itemCount: viewModel.searchResults.length,
       itemBuilder: (context, index) {
         final product = viewModel.searchResults[index];
-        return ProductListItem(
+        return _Item(
           product: product,
           isAdding: viewModel.addingProductId == product.foodWithNutrients.food.fdcId.toString(),
           onQuickAdd: () => viewModel.addProductQuick(product),
@@ -200,17 +178,11 @@ class _AddProductViewState extends State<AddProductView> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.search,
-            size: 64,
-            color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.5),
-          ),
+          Icon(Icons.search, size: 64, color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.5)),
           const SizedBox(height: 16),
           Text(
             message,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),
         ],
@@ -223,17 +195,11 @@ class _AddProductViewState extends State<AddProductView> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 64,
-            color: Theme.of(context).colorScheme.error,
-          ),
+          Icon(Icons.error_outline, size: 64, color: Theme.of(context).colorScheme.error),
           const SizedBox(height: 16),
           Text(
             error,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
