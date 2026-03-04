@@ -121,27 +121,95 @@ class UpdateDiaryEntryRequest extends CreateDiaryEntryRequest {
   });
 }
 
-class DiaryEntriesResponse extends Equatable {
-  final List<DiaryEntry> entries;
+// Модель для дня с записями дневника (новая структура)
+class DayData extends Equatable {
   final String date;
-  final int daysCount;
+  final Map<String, List<DiaryEntry>> meals;
+  final DiarySummary summary;
 
-  const DiaryEntriesResponse({required this.entries, required this.date, required this.daysCount});
+  const DayData({
+    required this.date,
+    required this.meals,
+    required this.summary,
+  });
 
-  factory DiaryEntriesResponse.fromJson(Map<String, dynamic> json) {
-    return DiaryEntriesResponse(
-      entries: (json['entries'] as List<dynamic>?)?.map((e) => DiaryEntry.fromJson(e)).toList() ?? [],
+  factory DayData.fromJson(Map<String, dynamic> json) {
+    final mealsJson = json['meals'] as Map<String, dynamic>? ?? {};
+    final meals = <String, List<DiaryEntry>>{};
+    
+    for (final entry in mealsJson.entries) {
+      final mealType = entry.key;
+      final entriesList = entry.value as List<dynamic>? ?? [];
+      meals[mealType] = entriesList.map((e) => DiaryEntry.fromJson(e)).toList();
+    }
+
+    return DayData(
       date: json['date'] ?? '',
-      daysCount: json['days_count'] ?? 1,
+      meals: meals,
+      summary: DiarySummary.fromJson(json['summary'] ?? {}),
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'entries': entries.map((e) => e.toJson()).toList(), 'date': date, 'days_count': daysCount};
+    final mealsJson = <String, dynamic>{};
+    for (final entry in meals.entries) {
+      mealsJson[entry.key] = entry.value.map((e) => e.toJson()).toList();
+    }
+
+    return {
+      'date': date,
+      'meals': mealsJson,
+      'summary': summary.toJson(),
+    };
+  }
+
+  // Вспомогательный метод для получения всех записей дня
+  List<DiaryEntry> get allEntries {
+    return meals.values.expand((entries) => entries).toList();
   }
 
   @override
-  List<Object?> get props => [entries, date, daysCount];
+  List<Object?> get props => [date, meals, summary];
+}
+
+// Ответ для получения записей дневника (новая структура)
+class DiaryEntriesResponse extends Equatable {
+  final Period period;
+  final List<DayData> days;
+
+  const DiaryEntriesResponse({required this.period, required this.days});
+
+  factory DiaryEntriesResponse.fromJson(Map<String, dynamic> json) {
+    final daysJson = json['days'] as List<dynamic>? ?? [];
+    return DiaryEntriesResponse(
+      period: Period.fromJson(json['period'] ?? {}),
+      days: daysJson.map((day) => DayData.fromJson(day)).toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'period': period.toJson(),
+      'days': days.map((day) => day.toJson()).toList(),
+    };
+  }
+
+  // Вспомогательный метод для получения всех записей за период
+  List<DiaryEntry> get allEntries {
+    return days.expand((day) => day.allEntries).toList();
+  }
+
+  // Вспомогательный метод для получения записей первого дня
+  List<DiaryEntry> get entries => days.isNotEmpty ? days.first.allEntries : [];
+
+  // Вспомогательный метод для получения даты первого дня
+  String get date => days.isNotEmpty ? days.first.date : '';
+
+  // Вспомогательный метод для получения количества дней
+  int get daysCount => days.length;
+
+  @override
+  List<Object?> get props => [period, days];
 }
 
 class Period extends Equatable {
