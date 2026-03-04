@@ -41,12 +41,8 @@ class DiaryEntry extends Equatable {
       mealType: json['meal_type'] ?? '',
       date: json['date'] ?? '',
       notes: json['notes'],
-      createdAt: DateTime.parse(
-        json['created_at'] ?? DateTime.now().toIso8601String(),
-      ),
-      updatedAt: DateTime.parse(
-        json['updated_at'] ?? DateTime.now().toIso8601String(),
-      ),
+      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
     );
   }
 
@@ -68,20 +64,7 @@ class DiaryEntry extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    id,
-    userId,
-    fdcId,
-    customFoodName,
-    quantity,
-    unit,
-    amountGrams,
-    mealType,
-    date,
-    notes,
-    createdAt,
-    updatedAt,
-  ];
+  List<Object?> get props => [id, userId, fdcId, customFoodName, quantity, unit, amountGrams, mealType, date, notes, createdAt, updatedAt];
 }
 
 class CreateDiaryEntryRequest extends Equatable {
@@ -106,13 +89,7 @@ class CreateDiaryEntryRequest extends Equatable {
   });
 
   Map<String, dynamic> toJson() {
-    final json = <String, dynamic>{
-      'quantity': quantity,
-      'unit': unit,
-      'amount_grams': amountGrams,
-      'meal_type': mealType,
-      'date': date,
-    };
+    final json = <String, dynamic>{'quantity': quantity, 'unit': unit, 'amount_grams': amountGrams, 'meal_type': mealType, 'date': date};
 
     if (fdcId != null) {
       json['fdc_id'] = fdcId;
@@ -128,16 +105,7 @@ class CreateDiaryEntryRequest extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    fdcId,
-    customFoodName,
-    quantity,
-    unit,
-    amountGrams,
-    mealType,
-    date,
-    notes,
-  ];
+  List<Object?> get props => [fdcId, customFoodName, quantity, unit, amountGrams, mealType, date, notes];
 }
 
 class UpdateDiaryEntryRequest extends CreateDiaryEntryRequest {
@@ -158,30 +126,18 @@ class DiaryEntriesResponse extends Equatable {
   final String date;
   final int daysCount;
 
-  const DiaryEntriesResponse({
-    required this.entries,
-    required this.date,
-    required this.daysCount,
-  });
+  const DiaryEntriesResponse({required this.entries, required this.date, required this.daysCount});
 
   factory DiaryEntriesResponse.fromJson(Map<String, dynamic> json) {
     return DiaryEntriesResponse(
-      entries:
-          (json['entries'] as List<dynamic>?)
-              ?.map((e) => DiaryEntry.fromJson(e))
-              .toList() ??
-          [],
+      entries: (json['entries'] as List<dynamic>?)?.map((e) => DiaryEntry.fromJson(e)).toList() ?? [],
       date: json['date'] ?? '',
       daysCount: json['days_count'] ?? 1,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'entries': entries.map((e) => e.toJson()).toList(),
-      'date': date,
-      'days_count': daysCount,
-    };
+    return {'entries': entries.map((e) => e.toJson()).toList(), 'date': date, 'days_count': daysCount};
   }
 
   @override
@@ -192,23 +148,14 @@ class Period extends Equatable {
   final String startDate;
   final String endDate;
 
-  const Period({
-    required this.startDate,
-    required this.endDate,
-  });
+  const Period({required this.startDate, required this.endDate});
 
   factory Period.fromJson(Map<String, dynamic> json) {
-    return Period(
-      startDate: json['start_date'] ?? '',
-      endDate: json['end_date'] ?? '',
-    );
+    return Period(startDate: json['start_date'] ?? '', endDate: json['end_date'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'start_date': startDate,
-      'end_date': endDate,
-    };
+    return {'start_date': startDate, 'end_date': endDate};
   }
 
   @override
@@ -259,38 +206,21 @@ class DiarySummary extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    date,
-    daysCount,
-    totalCalories,
-    totalProtein,
-    totalFat,
-    totalCarbs,
-    otherNutrients,
-  ];
+  List<Object?> get props => [date, daysCount, totalCalories, totalProtein, totalFat, totalCarbs, otherNutrients];
 }
 
 class DiarySummaryResponse extends Equatable {
   final Period period;
   final DiarySummary summary;
 
-  const DiarySummaryResponse({
-    required this.period,
-    required this.summary,
-  });
+  const DiarySummaryResponse({required this.period, required this.summary});
 
   factory DiarySummaryResponse.fromJson(Map<String, dynamic> json) {
-    return DiarySummaryResponse(
-      period: Period.fromJson(json['period'] ?? {}),
-      summary: DiarySummary.fromJson(json['summary'] ?? {}),
-    );
+    return DiarySummaryResponse(period: Period.fromJson(json['period'] ?? {}), summary: DiarySummary.fromJson(json['summary'] ?? {}));
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'period': period.toJson(),
-      'summary': summary.toJson(),
-    };
+    return {'period': period.toJson(), 'summary': summary.toJson()};
   }
 
   @override
@@ -302,17 +232,10 @@ class CopyDiaryRequest extends Equatable {
   final String targetDate;
   final String? mealType;
 
-  const CopyDiaryRequest({
-    required this.sourceDate,
-    required this.targetDate,
-    this.mealType,
-  });
+  const CopyDiaryRequest({required this.sourceDate, required this.targetDate, this.mealType});
 
   Map<String, dynamic> toJson() {
-    final json = <String, dynamic>{
-      'source_date': sourceDate,
-      'target_date': targetDate,
-    };
+    final json = <String, dynamic>{'source_date': sourceDate, 'target_date': targetDate};
 
     if (mealType != null) {
       json['meal_type'] = mealType;
