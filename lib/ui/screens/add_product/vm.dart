@@ -222,7 +222,7 @@ class AddProductViewModel with ChangeNotifier {
     try {
       final dateStr = _formatDate(selectedDate);
       final res = await diManager.remoteRepository.getDiarySummary(date: dateStr, daysCount: 1);
-      _daySummary = res;
+      _daySummary = res.summary;
     } catch (e) {
       // Игнорируем ошибку загрузки сводки
       _daySummary = null;

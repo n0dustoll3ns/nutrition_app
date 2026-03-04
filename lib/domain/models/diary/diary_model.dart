@@ -188,6 +188,33 @@ class DiaryEntriesResponse extends Equatable {
   List<Object?> get props => [entries, date, daysCount];
 }
 
+class Period extends Equatable {
+  final String startDate;
+  final String endDate;
+
+  const Period({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  factory Period.fromJson(Map<String, dynamic> json) {
+    return Period(
+      startDate: json['start_date'] ?? '',
+      endDate: json['end_date'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'start_date': startDate,
+      'end_date': endDate,
+    };
+  }
+
+  @override
+  List<Object?> get props => [startDate, endDate];
+}
+
 class DiarySummary extends Equatable {
   final String date;
   final int daysCount;
@@ -241,6 +268,33 @@ class DiarySummary extends Equatable {
     totalCarbs,
     otherNutrients,
   ];
+}
+
+class DiarySummaryResponse extends Equatable {
+  final Period period;
+  final DiarySummary summary;
+
+  const DiarySummaryResponse({
+    required this.period,
+    required this.summary,
+  });
+
+  factory DiarySummaryResponse.fromJson(Map<String, dynamic> json) {
+    return DiarySummaryResponse(
+      period: Period.fromJson(json['period'] ?? {}),
+      summary: DiarySummary.fromJson(json['summary'] ?? {}),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'period': period.toJson(),
+      'summary': summary.toJson(),
+    };
+  }
+
+  @override
+  List<Object?> get props => [period, summary];
 }
 
 class CopyDiaryRequest extends Equatable {

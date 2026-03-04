@@ -55,7 +55,7 @@ extension DiaryExt on RestRepository {
   }
 
   // Получение суммарной информации по дневнике
-  Future<DiarySummary> getDiarySummary({required String date, int daysCount = 1}) async {
+  Future<DiarySummaryResponse> getDiarySummary({required String date, int daysCount = 1}) async {
     final res = await getRequest(
       url: '/api/v1/diary/summary?date=$date&daysCount=$daysCount',
       headers: Map.fromEntries([headerAcceptAll, headerAuthToken]),
@@ -64,7 +64,7 @@ extension DiaryExt on RestRepository {
       throw Exception('Не удалось получить суммарную информацию');
     }
     try {
-      return DiarySummary.fromJson(jsonDecode(res));
+      return DiarySummaryResponse.fromJson(jsonDecode(res));
     } catch (e) {
       throw Exception('Ошибка при получении суммарной информации: ${e.toString()}');
     }

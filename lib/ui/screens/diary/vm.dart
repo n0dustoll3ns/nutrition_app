@@ -51,10 +51,10 @@ class DiaryViewModel with ChangeNotifier {
       ]);
 
       final entriesResponse = results[0] as DiaryEntriesResponse;
-      final summaryResponse = results[1] as DiarySummary;
+      final summaryResponse = results[1] as DiarySummaryResponse;
 
       _entries = entriesResponse.entries;
-      _summary = summaryResponse;
+      _summary = summaryResponse.summary;
     } catch (e) {
       _error = 'Ошибка при загрузке данных: ${e.toString()}';
       diManager.snackBarService.showError(_error!);
@@ -165,7 +165,8 @@ class DiaryViewModel with ChangeNotifier {
   Future<void> _reloadSummary() async {
     try {
       final dateStr = _formatDate(_selectedDate);
-      _summary = await diManager.remoteRepository.getDiarySummary(date: dateStr, daysCount: 1);
+      final response = await diManager.remoteRepository.getDiarySummary(date: dateStr, daysCount: 1);
+      _summary = response.summary;
       notifyListeners();
     } catch (e) {
       // Игнорируем ошибку при обновлении сводки
