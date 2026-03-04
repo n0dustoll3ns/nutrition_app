@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nutrition_app/ui/screens/add_product/models/portion.dart';
 import 'package:provider/provider.dart';
-import 'package:nutrition_app/di/di_manager.dart';
 import 'package:nutrition_app/ui/screens/add_product/vm.dart';
 import 'package:nutrition_app/ui/screens/add_product/widgets/compact_summary.dart';
 import 'package:nutrition_app/ui/screens/add_product/widgets/meal_type_selector.dart';
@@ -9,85 +8,81 @@ import 'package:nutrition_app/ui/screens/add_product/widgets/search_field.dart';
 
 part 'widgets/item.dart';
 
-class AddProductView extends StatefulWidget {
+class AddProductView extends StatelessWidget {
   final DateTime selectedDate;
 
   const AddProductView({super.key, required this.selectedDate});
 
   @override
-  State<AddProductView> createState() => _AddProductViewState();
-}
-
-class _AddProductViewState extends State<AddProductView> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final viewModel = context.read<AddProductViewModel>();
-      viewModel.init();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final isWideScreen = MediaQuery.of(context).size.width > 600;
     return ChangeNotifierProvider(
-      create: (context) => AddProductViewModel(diManager: context.read<DIManager>(), selectedDate: widget.selectedDate),
-      child: Scaffold(
+      create: (context) => AddProductViewModel(diManager: context.read(), selectedDate: selectedDate),
+      builder: (context, _) => Scaffold(
         appBar: AppBar(
           title: const Text('Добавить продукт'),
           leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.pop(context)),
         ),
-        body: Consumer<AddProductViewModel>(
-          builder: (context, viewModel, child) {
-            return _buildBody(context, viewModel);
-          },
-        ),
+        body: isWideScreen ? _buildWideLayout(context) : _buildMobileLayout(context),
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, AddProductViewModel viewModel) {
-    final isWideScreen = MediaQuery.of(context).size.width > 600;
+  Widget _buildMobileLayout(BuildContext context) {
+    final vm = context.read<AddProductViewModel>();
 
-    if (isWideScreen) {
-      return _buildWideLayout(context, viewModel);
-    } else {
-      return _buildMobileLayout(context, viewModel);
-    }
-  }
+    final daySummary = context.select((AddProductViewModel vm) => vm.daySummary);
+    final isLoadingSummary = context.select((AddProductViewModel vm) => vm.isLoadingSummary);
+    final searchQuery = context.select((AddProductViewModel vm) => vm.searchQuery);
+    final isSearching = context.select((AddProductViewModel vm) => vm.isSearching);
+    final selectedMealType = context.select((AddProductViewModel vm) => vm.selectedMealType);
+    final availableMealTypes = context.select((AddProductViewModel vm) => vm.availableMealTypes);
 
-  Widget _buildMobileLayout(BuildContext context, AddProductViewModel viewModel) {
     return Column(
       children: [
         // Компактная сводка дня
-        CompactDaySummary(summary: viewModel.daySummary, isLoading: viewModel.isLoadingSummary),
+        CompactDaySummary(summary: daySummary, isLoading: isLoadingSummary),
 
         // Выбор приема пищи
         MealTypeSelector(
-          selectedMealType: viewModel.selectedMealType,
-          availableMealTypes: viewModel.availableMealTypes,
-          onMealTypeSelected: viewModel.selectMealType,
-          getDisplayName: viewModel.getMealTypeDisplayName,
+          selectedMealType: selectedMealType,
+          availableMealTypes: availableMealTypes,
+          onMealTypeSelected: vm.selectMealType,
+          getDisplayName: vm.getMealTypeDisplayName,
         ),
 
         // Поле поиска
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: SearchField(
-            searchQuery: viewModel.searchQuery,
-            onSearchChanged: viewModel.updateSearchQuery,
-            onClearSearch: viewModel.clearSearch,
-            isSearching: viewModel.isSearching,
+            searchQuery: searchQuery,
+            onSearchChanged: vm.updateSearchQuery,
+            onClearSearch: vm.clearSearch,
+            isSearching: isSearching,
           ),
         ),
 
         // Результаты поиска или сообщения
-        Expanded(child: _buildSearchResults(context, viewModel)),
+        Expanded(child: _buildSearchResults(context)),
       ],
     );
   }
 
-  Widget _buildWideLayout(BuildContext context, AddProductViewModel viewModel) {
+  Widget _buildWideLayout(BuildContext context) {
+    final vm = context.read<AddProductViewModel>();
+    final daySummary = context.select((AddProductViewModel vm) {
+      print("getting daySummary on select");
+      var daySummary = vm.daySummary;
+      print('daySummary = ${daySummary}');
+      print("getting daySummary on selectEnd");
+      return daySummary;
+    });
+    final isLoadingSummary = context.select((AddProductViewModel vm) => vm.isLoadingSummary);
+    final searchQuery = context.select((AddProductViewModel vm) => vm.searchQuery);
+    final isSearching = context.select((AddProductViewModel vm) => vm.isSearching);
+    final selectedMealType = context.select((AddProductViewModel vm) => vm.selectedMealType);
+    final availableMealTypes = context.select((AddProductViewModel vm) => vm.availableMealTypes);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -100,14 +95,14 @@ class _AddProductViewState extends State<AddProductView> {
           child: Column(
             children: [
               // Компактная сводка дня
-              CompactDaySummary(summary: viewModel.daySummary, isLoading: viewModel.isLoadingSummary),
+              CompactDaySummary(summary: daySummary, isLoading: isLoadingSummary),
 
               // Выбор приема пищи
               MealTypeSelector(
-                selectedMealType: viewModel.selectedMealType,
-                availableMealTypes: viewModel.availableMealTypes,
-                onMealTypeSelected: viewModel.selectMealType,
-                getDisplayName: viewModel.getMealTypeDisplayName,
+                selectedMealType: selectedMealType,
+                availableMealTypes: availableMealTypes,
+                onMealTypeSelected: vm.selectMealType,
+                getDisplayName: vm.getMealTypeDisplayName,
               ),
             ],
           ),
@@ -121,15 +116,15 @@ class _AddProductViewState extends State<AddProductView> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: SearchField(
-                  searchQuery: viewModel.searchQuery,
-                  onSearchChanged: viewModel.updateSearchQuery,
-                  onClearSearch: viewModel.clearSearch,
-                  isSearching: viewModel.isSearching,
+                  searchQuery: searchQuery,
+                  onSearchChanged: vm.updateSearchQuery,
+                  onClearSearch: vm.clearSearch,
+                  isSearching: isSearching,
                 ),
               ),
 
               // Результаты поиска
-              Expanded(child: _buildSearchResults(context, viewModel)),
+              Expanded(child: _buildSearchResults(context)),
             ],
           ),
         ),
@@ -137,37 +132,45 @@ class _AddProductViewState extends State<AddProductView> {
     );
   }
 
-  Widget _buildSearchResults(BuildContext context, AddProductViewModel viewModel) {
-    if (viewModel.searchQuery.isEmpty) {
+  Widget _buildSearchResults(BuildContext context) {
+    final searchQuery = context.select((AddProductViewModel vm) => vm.searchQuery);
+    final isSearching = context.select((AddProductViewModel vm) => vm.isSearching);
+    final searchError = context.select((AddProductViewModel vm) => vm.searchError);
+    final searchResults = context.select((AddProductViewModel vm) => vm.searchResults);
+
+    if (searchQuery.isEmpty) {
       return _buildEmptyState(context, 'Введите название продукта для поиска');
     }
 
-    if (viewModel.isSearching) {
+    if (isSearching) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    if (viewModel.searchError != null) {
-      return _buildErrorState(context, viewModel.searchError!);
+    if (searchError != null) {
+      return _buildErrorState(context, searchError);
     }
 
-    if (viewModel.searchResults.isEmpty) {
+    if (searchResults.isEmpty) {
       return _buildEmptyState(context, 'Ничего не найдено');
     }
 
-    return _buildResultsList(context, viewModel);
+    return _buildResultsList(context, searchResults);
   }
 
-  Widget _buildResultsList(BuildContext context, AddProductViewModel viewModel) {
+  Widget _buildResultsList(BuildContext context, List<ProductDisplayItem> searchResults) {
+    final vm = context.read<AddProductViewModel>();
+    final addingProductId = context.select((AddProductViewModel vm) => vm.addingProductId);
+
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      itemCount: viewModel.searchResults.length,
+      itemCount: searchResults.length,
       itemBuilder: (context, index) {
-        final product = viewModel.searchResults[index];
+        final product = searchResults[index];
         return _Item(
           product: product,
-          isAdding: viewModel.addingProductId == product.foodWithNutrients.food.fdcId.toString(),
-          onQuickAdd: () => viewModel.addProductQuick(product),
-          onAddWithAmount: (amount, unit) => viewModel.addProductWithAmount(product, amount, unit),
+          isAdding: addingProductId == product.foodWithNutrients.food.fdcId.toString(),
+          onQuickAdd: () => vm.addProductQuick(product),
+          onAddWithAmount: (amount, unit) => vm.addProductWithAmount(product, amount, unit),
         );
       },
     );
@@ -191,6 +194,9 @@ class _AddProductViewState extends State<AddProductView> {
   }
 
   Widget _buildErrorState(BuildContext context, String error) {
+    final searchQuery = context.select((AddProductViewModel vm) => vm.searchQuery);
+    final vm = context.read<AddProductViewModel>();
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -203,13 +209,7 @@ class _AddProductViewState extends State<AddProductView> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              final viewModel = context.read<AddProductViewModel>();
-              viewModel.updateSearchQuery(viewModel.searchQuery);
-            },
-            child: const Text('Повторить'),
-          ),
+          ElevatedButton(onPressed: () => vm.updateSearchQuery(searchQuery), child: const Text('Повторить')),
         ],
       ),
     );

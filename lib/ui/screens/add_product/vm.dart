@@ -10,74 +10,73 @@ class AddProductViewModel with ChangeNotifier {
   final DIManager diManager;
   final DateTime selectedDate;
 
-  AddProductViewModel({
-    required this.diManager,
-    required this.selectedDate,
-  });
+  AddProductViewModel({required this.diManager, required this.selectedDate}) {
+    _init();
+  }
 
   // Состояние поиска
   String _searchQuery = '';
   String get searchQuery => _searchQuery;
-  
+
   Timer? _searchDebounceTimer;
   static const Duration _searchDebounceDuration = Duration(milliseconds: 500);
 
   // Результаты поиска
   List<ProductDisplayItem> _searchResults = [];
   List<ProductDisplayItem> get searchResults => _searchResults;
-  
+
   bool _isSearching = false;
   bool get isSearching => _isSearching;
-  
+
   String? _searchError;
   String? get searchError => _searchError;
 
   // Выбранный прием пищи
   String _selectedMealType = 'breakfast';
   String get selectedMealType => _selectedMealType;
-  
+
   final List<String> _availableMealTypes = ['breakfast', 'lunch', 'dinner', 'snack'];
   List<String> get availableMealTypes => _availableMealTypes;
 
   // Состояние добавления продукта
   String? _addingProductId;
   String? get addingProductId => _addingProductId;
-  
+
   bool _isAddingProduct = false;
   bool get isAddingProduct => _isAddingProduct;
-  
+
   String? _addProductError;
   String? get addProductError => _addProductError;
 
   // Сводка дня
   DiarySummary? _daySummary;
   DiarySummary? get daySummary => _daySummary;
-  
+
   bool _isLoadingSummary = false;
   bool get isLoadingSummary => _isLoadingSummary;
 
   // Инициализация
-  Future<void> init() async {
+  Future<void> _init() async {
     await _loadDaySummary();
   }
 
   // Обновление запроса поиска
   void updateSearchQuery(String query) {
     _searchQuery = query.trim();
-    
+
     // Отменяем предыдущий таймер
     _searchDebounceTimer?.cancel();
-    
+
     if (_searchQuery.isEmpty) {
       _clearSearchResults();
       return;
     }
-    
+
     // Запускаем новый таймер для debounce
     _searchDebounceTimer = Timer(_searchDebounceDuration, () {
       _performSearch();
     });
-    
+
     notifyListeners();
   }
 
@@ -92,31 +91,30 @@ class AddProductViewModel with ChangeNotifier {
   // Быстрое добавление продукта (стандартная порция)
   Future<void> addProductQuick(ProductDisplayItem product) async {
     if (_isAddingProduct) return;
-    
+
     _isAddingProduct = true;
     _addingProductId = product.foodWithNutrients.food.fdcId.toString();
     notifyListeners();
-    
+
     try {
       final request = CreateDiaryEntryRequest(
         fdcId: product.foodWithNutrients.food.fdcId,
         quantity: product.standardPortion.amount,
         unit: product.standardPortion.unit,
-        amountGrams: product.standardPortion.unit == 'g' 
-            ? product.standardPortion.amount 
+        amountGrams: product.standardPortion.unit == 'g'
+            ? product.standardPortion.amount
             : _convertToGrams(product.standardPortion.amount, product.standardPortion.unit),
         mealType: _selectedMealType,
         date: _formatDate(selectedDate),
       );
-      
+
       await diManager.remoteRepository.createDiaryEntry(request);
-      
+
       // Обновляем сводку дня
       await _loadDaySummary();
-      
+
       // Показываем успешное сообщение
       diManager.snackBarService.showSuccess('Продукт добавлен');
-      
     } catch (e) {
       _addProductError = 'Ошибка при добавлении продукта: ${e.toString()}';
       diManager.snackBarService.showError(_addProductError!);
@@ -128,17 +126,13 @@ class AddProductViewModel with ChangeNotifier {
   }
 
   // Добавление продукта с кастомным количеством
-  Future<void> addProductWithAmount(
-    ProductDisplayItem product,
-    double amount,
-    String unit,
-  ) async {
+  Future<void> addProductWithAmount(ProductDisplayItem product, double amount, String unit) async {
     if (_isAddingProduct) return;
-    
+
     _isAddingProduct = true;
     _addingProductId = product.foodWithNutrients.food.fdcId.toString();
     notifyListeners();
-    
+
     try {
       final request = CreateDiaryEntryRequest(
         fdcId: product.foodWithNutrients.food.fdcId,
@@ -148,15 +142,14 @@ class AddProductViewModel with ChangeNotifier {
         mealType: _selectedMealType,
         date: _formatDate(selectedDate),
       );
-      
+
       await diManager.remoteRepository.createDiaryEntry(request);
-      
+
       // Обновляем сводку дня
       await _loadDaySummary();
-      
+
       // Показываем успешное сообщение
       diManager.snackBarService.showSuccess('Продукт добавлен');
-      
     } catch (e) {
       _addProductError = 'Ошибка при добавлении продукта: ${e.toString()}';
       diManager.snackBarService.showError(_addProductError!);
@@ -197,21 +190,15 @@ class AddProductViewModel with ChangeNotifier {
       _clearSearchResults();
       return;
     }
-    
+
     _isSearching = true;
     _searchError = null;
     notifyListeners();
-    
+
     try {
-      final response = await diManager.remoteRepository.searchFoods(
-        query: _searchQuery,
-        limit: 20,
-      );
-      
-      _searchResults = response.data
-          .map((food) => ProductDisplayItem.fromFoodWithNutrients(food))
-          .toList();
-      
+      final response = await diManager.remoteRepository.searchFoods(query: _searchQuery, limit: 20);
+
+      _searchResults = response.data.map((food) => ProductDisplayItem.fromFoodWithNutrients(food)).toList();
     } catch (e) {
       _searchError = 'Ошибка при поиске продуктов: ${e.toString()}';
       _searchResults = [];
@@ -228,22 +215,23 @@ class AddProductViewModel with ChangeNotifier {
   }
 
   Future<void> _loadDaySummary() async {
+    print(" _loadDaySummary start");
     _isLoadingSummary = true;
     notifyListeners();
-    
+
     try {
       final dateStr = _formatDate(selectedDate);
-      _daySummary = await diManager.remoteRepository.getDiarySummary(
-        date: dateStr,
-        daysCount: 1,
-      );
+      final res = await diManager.remoteRepository.getDiarySummary(date: dateStr, daysCount: 1);
+      _daySummary = res;
     } catch (e) {
       // Игнорируем ошибку загрузки сводки
       _daySummary = null;
-    } finally {
-      _isLoadingSummary = false;
-      notifyListeners();
     }
+
+    _isLoadingSummary = false;
+    notifyListeners();
+
+    print(" _loadDaySummary end");
   }
 
   String _formatDate(DateTime date) {

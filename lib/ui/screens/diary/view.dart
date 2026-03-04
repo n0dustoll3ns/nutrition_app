@@ -6,22 +6,8 @@ import 'package:nutrition_app/ui/screens/diary/widgets/nutrition_summary.dart';
 import 'package:nutrition_app/ui/screens/diary/widgets/meal_section.dart';
 import 'package:nutrition_app/ui/screens/add_product/view.dart';
 
-class DiaryView extends StatefulWidget {
+class DiaryView extends StatelessWidget {
   const DiaryView({super.key});
-
-  @override
-  State<DiaryView> createState() => _DiaryViewState();
-}
-
-class _DiaryViewState extends State<DiaryView> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final viewModel = context.read<DiaryViewModel>();
-      viewModel.init();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +27,7 @@ class _DiaryViewState extends State<DiaryView> {
                   },
                   tooltip: 'Добавить запись',
                 ),
-                IconButton(
-                  icon: const Icon(Icons.today),
-                  onPressed: viewModel.goToToday,
-                  tooltip: 'Сегодня',
-                ),
+                IconButton(icon: const Icon(Icons.today), onPressed: viewModel.goToToday, tooltip: 'Сегодня'),
               ],
             ),
             body: _buildBody(context, viewModel),
@@ -78,10 +60,7 @@ class _DiaryViewState extends State<DiaryView> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: viewModel.loadDiaryData,
-              child: const Text('Повторить'),
-            ),
+            ElevatedButton(onPressed: viewModel.loadDiaryData, child: const Text('Повторить')),
           ],
         ),
       );
@@ -104,10 +83,7 @@ class _DiaryViewState extends State<DiaryView> {
 
           // Сводка по питательным веществам
           SliverToBoxAdapter(
-            child: NutritionSummary(
-              summary: viewModel.summary,
-              isLoading: viewModel.isLoading,
-            ),
+            child: NutritionSummary(summary: viewModel.summary, isLoading: viewModel.isLoading),
           ),
 
           // Разделы по приемам пищи
@@ -120,24 +96,16 @@ class _DiaryViewState extends State<DiaryView> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.restaurant,
-                      size: 64,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.5),
-                    ),
+                    Icon(Icons.restaurant, size: 64, color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.5)),
                     const SizedBox(height: 16),
                     Text(
                       'Записей нет',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Добавьте первую запись о питании',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
-                          ),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7)),
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
@@ -152,9 +120,7 @@ class _DiaryViewState extends State<DiaryView> {
             ),
 
           // Отступ внизу
-          const SliverToBoxAdapter(
-            child: SizedBox(height: 80),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 80)),
         ],
       ),
     );
@@ -188,13 +154,6 @@ class _DiaryViewState extends State<DiaryView> {
 
   void _showAddEntryDialog(BuildContext context, DiaryViewModel viewModel, {String? mealType}) {
     // Открываем экран добавления продуктов
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => AddProductView(
-          selectedDate: viewModel.selectedDate,
-        ),
-      ),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (context) => AddProductView(selectedDate: viewModel.selectedDate)));
   }
 }

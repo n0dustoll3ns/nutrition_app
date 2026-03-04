@@ -6,7 +6,9 @@ import 'package:nutrition_app/repo/remote/extends/diary_extend.dart';
 class DiaryViewModel with ChangeNotifier {
   final DIManager diManager;
 
-  DiaryViewModel({required this.diManager});
+  DiaryViewModel({required this.diManager}) {
+    _init();
+  }
 
   // Состояние загрузки
   bool _isLoading = false;
@@ -29,7 +31,7 @@ class DiaryViewModel with ChangeNotifier {
   String? get error => _error;
 
   // Инициализация
-  Future<void> init() async {
+  Future<void> _init() async {
     await loadDiaryData();
   }
 
@@ -41,7 +43,7 @@ class DiaryViewModel with ChangeNotifier {
       notifyListeners();
 
       final dateStr = _formatDate(_selectedDate);
-      
+
       // Загружаем записи и сводку параллельно
       final results = await Future.wait([
         diManager.remoteRepository.getDiaryEntries(date: dateStr, daysCount: 1),
@@ -89,14 +91,14 @@ class DiaryViewModel with ChangeNotifier {
   Future<void> deleteEntry(String entryId) async {
     try {
       await diManager.remoteRepository.deleteDiaryEntry(entryId);
-      
+
       // Оптимистичное обновление UI
       _entries.removeWhere((entry) => entry.id == entryId);
       notifyListeners();
-      
+
       // Перезагружаем сводку
       await _reloadSummary();
-      
+
       diManager.snackBarService.showSuccess('Запись удалена');
     } catch (e) {
       _error = 'Ошибка при удалении записи: ${e.toString()}';
@@ -109,30 +111,30 @@ class DiaryViewModel with ChangeNotifier {
   // Группировка записей по типам приемов пищи
   Map<String, List<DiaryEntry>> get entriesByMealType {
     final Map<String, List<DiaryEntry>> grouped = {};
-    
+
     for (final entry in _entries) {
       final mealType = entry.mealType;
       grouped.putIfAbsent(mealType, () => []);
       grouped[mealType]!.add(entry);
     }
-    
+
     // Сортируем типы приемов пищи в логическом порядке
     final orderedMealTypes = ['breakfast', 'lunch', 'dinner', 'snack'];
     final Map<String, List<DiaryEntry>> ordered = {};
-    
+
     for (final mealType in orderedMealTypes) {
       if (grouped.containsKey(mealType)) {
         ordered[mealType] = grouped[mealType]!;
       }
     }
-    
+
     // Добавляем остальные типы, если есть
     for (final mealType in grouped.keys) {
       if (!ordered.containsKey(mealType)) {
         ordered[mealType] = grouped[mealType]!;
       }
     }
-    
+
     return ordered;
   }
 
@@ -173,9 +175,7 @@ class DiaryViewModel with ChangeNotifier {
   // Проверка, является ли выбранная дата сегодняшним днем
   bool get isToday {
     final now = DateTime.now();
-    return _selectedDate.year == now.year &&
-           _selectedDate.month == now.month &&
-           _selectedDate.day == now.day;
+    return _selectedDate.year == now.year && _selectedDate.month == now.month && _selectedDate.day == now.day;
   }
 
   // Получение отформатированной даты для отображения
@@ -183,18 +183,12 @@ class DiaryViewModel with ChangeNotifier {
     final today = DateTime.now();
     final yesterday = today.subtract(const Duration(days: 1));
     final tomorrow = today.add(const Duration(days: 1));
-    
-    if (_selectedDate.year == today.year &&
-        _selectedDate.month == today.month &&
-        _selectedDate.day == today.day) {
+
+    if (_selectedDate.year == today.year && _selectedDate.month == today.month && _selectedDate.day == today.day) {
       return 'Сегодня';
-    } else if (_selectedDate.year == yesterday.year &&
-               _selectedDate.month == yesterday.month &&
-               _selectedDate.day == yesterday.day) {
+    } else if (_selectedDate.year == yesterday.year && _selectedDate.month == yesterday.month && _selectedDate.day == yesterday.day) {
       return 'Вчера';
-    } else if (_selectedDate.year == tomorrow.year &&
-               _selectedDate.month == tomorrow.month &&
-               _selectedDate.day == tomorrow.day) {
+    } else if (_selectedDate.year == tomorrow.year && _selectedDate.month == tomorrow.month && _selectedDate.day == tomorrow.day) {
       return 'Завтра';
     } else {
       return '${_selectedDate.day.toString().padLeft(2, '0')}.${_selectedDate.month.toString().padLeft(2, '0')}.${_selectedDate.year}';
