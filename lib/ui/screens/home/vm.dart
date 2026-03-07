@@ -29,7 +29,7 @@ class HomeViewModel with ChangeNotifier {
   static const List<Map<String, dynamic>> navigationOptions = [
     {'label': 'Главная', 'icon': Icons.home},
     {'label': 'Дневник питания', 'icon': Icons.restaurant},
-    {'label': 'Продукты', 'icon': Icons.fastfood},
+    {'label': 'Рецепты', 'icon': Icons.soup_kitchen_outlined},
     {'label': 'Профиль', 'icon': Icons.person},
   ];
 }

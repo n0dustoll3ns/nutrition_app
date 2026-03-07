@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:nutrition_app/ui/screens/home/vm.dart';
 import 'package:nutrition_app/ui/screens/diary/view.dart';
+import 'package:nutrition_app/ui/screens/recipes/view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -39,8 +40,8 @@ class HomeView extends StatelessWidget {
         return PlaceholderWidget(title: 'Главная', icon: Icons.home);
       case 1: // Дневник питания
         return const DiaryView();
-      case 2: // Продукты
-        return PlaceholderWidget(title: 'Продукты', icon: Icons.fastfood);
+      case 2: // Рецепты
+        return const RecipesView();
       case 3: // Профиль
         return PlaceholderWidget(title: 'Профиль', icon: Icons.person);
       default:
