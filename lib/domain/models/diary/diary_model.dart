@@ -6,12 +6,17 @@ class DiaryEntry extends Equatable {
   final int? fdcId;
   final String? foodName;
   final String? customFoodName;
+  final int? recipeId; // НОВОЕ ПОЛЕ
   final double quantity;
   final String unit;
   final double amountGrams;
   final String mealType;
   final String date;
   final String? notes;
+  final double? calculatedCalories;
+  final double? calculatedProtein;
+  final double? calculatedFat;
+  final double? calculatedCarbs;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -21,12 +26,17 @@ class DiaryEntry extends Equatable {
     this.fdcId,
     this.foodName,
     this.customFoodName,
+    this.recipeId,
     required this.quantity,
     required this.unit,
     required this.amountGrams,
     required this.mealType,
     required this.date,
     this.notes,
+    this.calculatedCalories,
+    this.calculatedProtein,
+    this.calculatedFat,
+    this.calculatedCarbs,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -38,12 +48,17 @@ class DiaryEntry extends Equatable {
       fdcId: json['fdc_id'],
       foodName: json['food_name'],
       customFoodName: json['custom_food_name'],
+      recipeId: json['recipe_id'],
       quantity: (json['quantity'] ?? 0).toDouble(),
       unit: json['unit'] ?? '',
       amountGrams: (json['amount_grams'] ?? 0).toDouble(),
       mealType: json['meal_type'] ?? '',
       date: json['date'] ?? '',
       notes: json['notes'],
+      calculatedCalories: (json['calculated_calories'] ?? 0).toDouble(),
+      calculatedProtein: (json['calculated_protein'] ?? 0).toDouble(),
+      calculatedFat: (json['calculated_fat'] ?? 0).toDouble(),
+      calculatedCarbs: (json['calculated_carbs'] ?? 0).toDouble(),
       createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
       updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
     );
@@ -56,44 +71,69 @@ class DiaryEntry extends Equatable {
       'fdc_id': fdcId,
       'food_name': foodName,
       'custom_food_name': customFoodName,
+      'recipe_id': recipeId,
       'quantity': quantity,
       'unit': unit,
       'amount_grams': amountGrams,
       'meal_type': mealType,
       'date': date,
       'notes': notes,
+      'calculated_calories': calculatedCalories,
+      'calculated_protein': calculatedProtein,
+      'calculated_fat': calculatedFat,
+      'calculated_carbs': calculatedCarbs,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
     };
   }
 
   @override
-  List<Object?> get props => [id, userId, fdcId, customFoodName, quantity, unit, amountGrams, mealType, date, notes, createdAt, updatedAt];
+  List<Object?> get props => [
+    id, userId, fdcId, foodName, customFoodName, recipeId, quantity, unit,
+    amountGrams, mealType, date, notes, calculatedCalories, calculatedProtein,
+    calculatedFat, calculatedCarbs, createdAt, updatedAt
+  ];
 }
 
 class CreateDiaryEntryRequest extends Equatable {
   final int? fdcId;
   final String? customFoodName;
+  final int? recipeId; // НОВОЕ ПОЛЕ
   final double quantity;
   final String unit;
   final double amountGrams;
   final String mealType;
   final String date;
   final String? notes;
+  final double? customCalories;
+  final double? customProtein;
+  final double? customFat;
+  final double? customCarbs;
 
   const CreateDiaryEntryRequest({
     this.fdcId,
     this.customFoodName,
+    this.recipeId,
     required this.quantity,
     required this.unit,
     required this.amountGrams,
     required this.mealType,
     required this.date,
     this.notes,
+    this.customCalories,
+    this.customProtein,
+    this.customFat,
+    this.customCarbs,
   });
 
   Map<String, dynamic> toJson() {
-    final json = <String, dynamic>{'quantity': quantity, 'unit': unit, 'amount_grams': amountGrams, 'meal_type': mealType, 'date': date};
+    final json = <String, dynamic>{
+      'quantity': quantity,
+      'unit': unit,
+      'amount_grams': amountGrams,
+      'meal_type': mealType,
+      'date': date,
+    };
 
     if (fdcId != null) {
       json['fdc_id'] = fdcId;
@@ -101,27 +141,50 @@ class CreateDiaryEntryRequest extends Equatable {
     if (customFoodName != null) {
       json['custom_food_name'] = customFoodName;
     }
+    if (recipeId != null) {
+      json['recipe_id'] = recipeId;
+    }
     if (notes != null) {
       json['notes'] = notes;
+    }
+    if (customCalories != null) {
+      json['custom_calories'] = customCalories;
+    }
+    if (customProtein != null) {
+      json['custom_protein'] = customProtein;
+    }
+    if (customFat != null) {
+      json['custom_fat'] = customFat;
+    }
+    if (customCarbs != null) {
+      json['custom_carbs'] = customCarbs;
     }
 
     return json;
   }
 
   @override
-  List<Object?> get props => [fdcId, customFoodName, quantity, unit, amountGrams, mealType, date, notes];
+  List<Object?> get props => [
+    fdcId, customFoodName, recipeId, quantity, unit, amountGrams,
+    mealType, date, notes, customCalories, customProtein, customFat, customCarbs
+  ];
 }
 
 class UpdateDiaryEntryRequest extends CreateDiaryEntryRequest {
   const UpdateDiaryEntryRequest({
     super.fdcId,
     super.customFoodName,
+    super.recipeId,
     required super.quantity,
     required super.unit,
     required super.amountGrams,
     required super.mealType,
     required super.date,
     super.notes,
+    super.customCalories,
+    super.customProtein,
+    super.customFat,
+    super.customCarbs,
   });
 }
 
