@@ -8,13 +8,13 @@ class TokensResponse extends Equatable {
 
   factory TokensResponse.fromJson(Map<String, dynamic> json) {
     return TokensResponse(
-      accessToken: json['access_token'] ?? '',
-      refreshToken: json['refresh_token'] ?? '',
+      accessToken: json['accessToken'] ?? '',
+      refreshToken: json['refreshToken'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'access_token': accessToken, 'refresh_token': refreshToken};
+    return {'accessToken': accessToken, 'refreshToken': refreshToken};
   }
 
   @override

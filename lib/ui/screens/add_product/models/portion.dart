@@ -24,12 +24,12 @@ class Portion extends Equatable {
   /// Если в API указана порция - используем ее, иначе стандартную 100г
   factory Portion.fromApiData(Map<String, dynamic>? apiData) {
     if (apiData != null &&
-        apiData['serving_size'] != null &&
-        apiData['serving_unit'] != null) {
+        apiData['servingSize'] != null &&
+        apiData['servingUnit'] != null) {
       return Portion(
-        amount: (apiData['serving_size'] as num).toDouble(),
-        unit: apiData['serving_unit'] as String,
-        label: '${apiData['serving_size']} ${apiData['serving_unit']}',
+        amount: (apiData['servingSize'] as num).toDouble(),
+        unit: apiData['servingUnit'] as String,
+        label: '${apiData['servingSize']} ${apiData['servingUnit']}',
       );
     }
     return Portion.standard;

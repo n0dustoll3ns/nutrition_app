@@ -44,46 +44,46 @@ class DiaryEntry extends Equatable {
   factory DiaryEntry.fromJson(Map<String, dynamic> json) {
     return DiaryEntry(
       id: json['id'] ?? '',
-      userId: json['user_id'] ?? '',
-      fdcId: json['fdc_id'],
-      foodName: json['food_name'],
-      customFoodName: json['custom_food_name'],
-      recipeId: json['recipe_id'],
+      userId: json['userId'] ?? '',
+      fdcId: json['fdcId'],
+      foodName: json['foodName'],
+      customFoodName: json['customFoodName'],
+      recipeId: json['recipeId'],
       quantity: (json['quantity'] ?? 0).toDouble(),
       unit: json['unit'] ?? '',
-      amountGrams: (json['amount_grams'] ?? 0).toDouble(),
-      mealType: json['meal_type'] ?? '',
+      amountGrams: (json['amountGrams'] ?? 0).toDouble(),
+      mealType: json['mealType'] ?? '',
       date: json['date'] ?? '',
       notes: json['notes'],
-      calculatedCalories: (json['calculated_calories'] ?? 0).toDouble(),
-      calculatedProtein: (json['calculated_protein'] ?? 0).toDouble(),
-      calculatedFat: (json['calculated_fat'] ?? 0).toDouble(),
-      calculatedCarbs: (json['calculated_carbs'] ?? 0).toDouble(),
-      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
-      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
+      calculatedCalories: (json['calculatedCalories'] ?? 0).toDouble(),
+      calculatedProtein: (json['calculatedProtein'] ?? 0).toDouble(),
+      calculatedFat: (json['calculatedFat'] ?? 0).toDouble(),
+      calculatedCarbs: (json['calculatedCarbs'] ?? 0).toDouble(),
+      createdAt: DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json['updatedAt'] ?? DateTime.now().toIso8601String()),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'user_id': userId,
-      'fdc_id': fdcId,
-      'food_name': foodName,
-      'custom_food_name': customFoodName,
-      'recipe_id': recipeId,
+      'userId': userId,
+      'fdcId': fdcId,
+      'foodName': foodName,
+      'customFoodName': customFoodName,
+      'recipeId': recipeId,
       'quantity': quantity,
       'unit': unit,
-      'amount_grams': amountGrams,
-      'meal_type': mealType,
+      'amountGrams': amountGrams,
+      'mealType': mealType,
       'date': date,
       'notes': notes,
-      'calculated_calories': calculatedCalories,
-      'calculated_protein': calculatedProtein,
-      'calculated_fat': calculatedFat,
-      'calculated_carbs': calculatedCarbs,
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
+      'calculatedCalories': calculatedCalories,
+      'calculatedProtein': calculatedProtein,
+      'calculatedFat': calculatedFat,
+      'calculatedCarbs': calculatedCarbs,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
     };
   }
 
@@ -130,34 +130,34 @@ class CreateDiaryEntryRequest extends Equatable {
     final json = <String, dynamic>{
       'quantity': quantity,
       'unit': unit,
-      'amount_grams': amountGrams,
-      'meal_type': mealType,
+      'amountGrams': amountGrams,
+      'mealType': mealType,
       'date': date,
     };
 
     if (fdcId != null) {
-      json['fdc_id'] = fdcId;
+      json['fdcId'] = fdcId;
     }
     if (customFoodName != null) {
-      json['custom_food_name'] = customFoodName;
+      json['customFoodName'] = customFoodName;
     }
     if (recipeId != null) {
-      json['recipe_id'] = recipeId;
+      json['recipeId'] = recipeId;
     }
     if (notes != null) {
       json['notes'] = notes;
     }
     if (customCalories != null) {
-      json['custom_calories'] = customCalories;
+      json['customCalories'] = customCalories;
     }
     if (customProtein != null) {
-      json['custom_protein'] = customProtein;
+      json['customProtein'] = customProtein;
     }
     if (customFat != null) {
-      json['custom_fat'] = customFat;
+      json['customFat'] = customFat;
     }
     if (customCarbs != null) {
-      json['custom_carbs'] = customCarbs;
+      json['customCarbs'] = customCarbs;
     }
 
     return json;
@@ -268,11 +268,11 @@ class Period extends Equatable {
   const Period({required this.startDate, required this.endDate});
 
   factory Period.fromJson(Map<String, dynamic> json) {
-    return Period(startDate: json['start_date'] ?? '', endDate: json['end_date'] ?? '');
+    return Period(startDate: json['startDate'] ?? '', endDate: json['endDate'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
-    return {'start_date': startDate, 'end_date': endDate};
+    return {'startDate': startDate, 'endDate': endDate};
   }
 
   @override
@@ -301,24 +301,24 @@ class DiarySummary extends Equatable {
   factory DiarySummary.fromJson(Map<String, dynamic> json) {
     return DiarySummary(
       date: json['date'] ?? '',
-      daysCount: json['days_count'] ?? 1,
-      totalCalories: (json['total_calories'] ?? 0).toDouble(),
-      totalProtein: (json['total_protein'] ?? 0).toDouble(),
-      totalFat: (json['total_fat'] ?? 0).toDouble(),
-      totalCarbs: (json['total_carbs'] ?? 0).toDouble(),
-      otherNutrients: Map<String, double>.from(json['other_nutrients'] ?? {}),
+      daysCount: json['daysCount'] ?? 1,
+      totalCalories: (json['totalCalories'] ?? 0).toDouble(),
+      totalProtein: (json['totalProtein'] ?? 0).toDouble(),
+      totalFat: (json['totalFat'] ?? 0).toDouble(),
+      totalCarbs: (json['totalCarbs'] ?? 0).toDouble(),
+      otherNutrients: Map<String, double>.from(json['otherNutrients'] ?? {}),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'date': date,
-      'days_count': daysCount,
-      'total_calories': totalCalories,
-      'total_protein': totalProtein,
-      'total_fat': totalFat,
-      'total_carbs': totalCarbs,
-      'other_nutrients': otherNutrients,
+      'daysCount': daysCount,
+      'totalCalories': totalCalories,
+      'totalProtein': totalProtein,
+      'totalFat': totalFat,
+      'totalCarbs': totalCarbs,
+      'otherNutrients': otherNutrients,
     };
   }
 
@@ -352,10 +352,10 @@ class CopyDiaryRequest extends Equatable {
   const CopyDiaryRequest({required this.sourceDate, required this.targetDate, this.mealType});
 
   Map<String, dynamic> toJson() {
-    final json = <String, dynamic>{'source_date': sourceDate, 'target_date': targetDate};
+    final json = <String, dynamic>{'sourceDate': sourceDate, 'targetDate': targetDate};
 
     if (mealType != null) {
-      json['meal_type'] = mealType;
+      json['mealType'] = mealType;
     }
 
     return json;

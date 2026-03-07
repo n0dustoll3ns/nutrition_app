@@ -17,21 +17,21 @@ class Food extends Equatable {
 
   factory Food.fromJson(Map<String, dynamic> json) {
     return Food(
-      fdcId: json['fdc_id'] ?? 0,
+      fdcId: json['fdcId'] ?? 0,
       description: json['description'] ?? '',
-      dataType: json['data_type'] ?? '',
-      foodClass: json['food_class'] ?? '',
-      publicationDate: json['publication_date'] ?? '',
+      dataType: json['dataType'] ?? '',
+      foodClass: json['foodClass'] ?? '',
+      publicationDate: json['publicationDate'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'fdc_id': fdcId,
+      'fdcId': fdcId,
       'description': description,
-      'data_type': dataType,
-      'food_class': foodClass,
-      'publication_date': publicationDate,
+      'dataType': dataType,
+      'foodClass': foodClass,
+      'publicationDate': publicationDate,
     };
   }
 
@@ -61,8 +61,8 @@ class Nutrient extends Equatable {
   factory Nutrient.fromJson(Map<String, dynamic> json) {
     return Nutrient(
       id: json['id'] ?? 0,
-      nutrientName: json['nutrient_name'] ?? '',
-      unitName: json['unit_name'] ?? '',
+      nutrientName: json['nutrientName'] ?? '',
+      unitName: json['unitName'] ?? '',
       amount: (json['amount'] ?? 0).toDouble(),
     );
   }
@@ -70,8 +70,8 @@ class Nutrient extends Equatable {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'nutrient_name': nutrientName,
-      'unit_name': unitName,
+      'nutrientName': nutrientName,
+      'unitName': unitName,
       'amount': amount,
     };
   }
@@ -154,7 +154,7 @@ class Pagination extends Equatable {
       page: json['page'] ?? 0,
       limit: json['limit'] ?? 0,
       total: json['total'] ?? 0,
-      totalPages: json['total_pages'] ?? 0,
+      totalPages: json['totalPages'] ?? 0,
     );
   }
 
@@ -163,7 +163,7 @@ class Pagination extends Equatable {
       'page': page,
       'limit': limit,
       'total': total,
-      'total_pages': totalPages,
+      'totalPages': totalPages,
     };
   }
 

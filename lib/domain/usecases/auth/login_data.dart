@@ -24,7 +24,7 @@ class LoginData extends Equatable {
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
-      "bearer_token": bearerToken,
+      "bearerToken": bearerToken,
       "additionalProp2": additionalProp2,
       "additionalProp3": additionalProp3,
     };
@@ -32,7 +32,7 @@ class LoginData extends Equatable {
 
   factory LoginData.fromJson(Map<String, dynamic> json) {
     return LoginData(
-      bearerToken: json['bearer_token'],
+      bearerToken: json['bearerToken'],
       additionalProp2: json['additionalProp2'],
       additionalProp3: json['additionalProp3'],
     );

@@ -10,7 +10,7 @@ extension AuthExt on RestRepository {
     final res = await postRequest(
       url: '/api/v1/auth/register',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
-      body: {'email': email, 'password': password, 'first_name': firstName, 'last_name': lastName},
+      body: {'email': email, 'password': password, 'firstName': firstName, 'lastName': lastName},
     );
     if (res == null) throw Exception('Не удалось зарегистрироваться');
     try {
@@ -46,7 +46,7 @@ extension AuthExt on RestRepository {
     final res = await postRequest(
       url: '/api/v1/auth/refresh',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
-      body: {'refresh_token': refreshToken},
+      body: {'refreshToken': refreshToken},
     );
     if (res == null) throw Exception('Не удалось обновить токен');
     try {
@@ -71,7 +71,7 @@ extension AuthExt on RestRepository {
     final res = await postRequest(
       url: '/api/v1/auth/password-reset-confirm',
       headers: Map.fromEntries([headerAcceptAll, headerContentJson]),
-      body: {'token': token, 'new_password': newPassword},
+      body: {'token': token, 'newPassword': newPassword},
     );
     if (res == null) throw Exception('Не удалось подтвердить сброс пароля');
   }
