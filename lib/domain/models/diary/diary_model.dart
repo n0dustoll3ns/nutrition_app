@@ -4,6 +4,7 @@ class DiaryEntry extends Equatable {
   final String id;
   final String userId;
   final int? fdcId;
+  final String? foodName;
   final String? customFoodName;
   final double quantity;
   final String unit;
@@ -18,6 +19,7 @@ class DiaryEntry extends Equatable {
     required this.id,
     required this.userId,
     this.fdcId,
+    this.foodName,
     this.customFoodName,
     required this.quantity,
     required this.unit,
@@ -34,6 +36,7 @@ class DiaryEntry extends Equatable {
       id: json['id'] ?? '',
       userId: json['user_id'] ?? '',
       fdcId: json['fdc_id'],
+      foodName: json['food_name'],
       customFoodName: json['custom_food_name'],
       quantity: (json['quantity'] ?? 0).toDouble(),
       unit: json['unit'] ?? '',
@@ -51,6 +54,7 @@ class DiaryEntry extends Equatable {
       'id': id,
       'user_id': userId,
       'fdc_id': fdcId,
+      'food_name': foodName,
       'custom_food_name': customFoodName,
       'quantity': quantity,
       'unit': unit,
@@ -127,27 +131,19 @@ class DayData extends Equatable {
   final Map<String, List<DiaryEntry>> meals;
   final DiarySummary summary;
 
-  const DayData({
-    required this.date,
-    required this.meals,
-    required this.summary,
-  });
+  const DayData({required this.date, required this.meals, required this.summary});
 
   factory DayData.fromJson(Map<String, dynamic> json) {
     final mealsJson = json['meals'] as Map<String, dynamic>? ?? {};
     final meals = <String, List<DiaryEntry>>{};
-    
+
     for (final entry in mealsJson.entries) {
       final mealType = entry.key;
       final entriesList = entry.value as List<dynamic>? ?? [];
       meals[mealType] = entriesList.map((e) => DiaryEntry.fromJson(e)).toList();
     }
 
-    return DayData(
-      date: json['date'] ?? '',
-      meals: meals,
-      summary: DiarySummary.fromJson(json['summary'] ?? {}),
-    );
+    return DayData(date: json['date'] ?? '', meals: meals, summary: DiarySummary.fromJson(json['summary'] ?? {}));
   }
 
   Map<String, dynamic> toJson() {
@@ -156,11 +152,7 @@ class DayData extends Equatable {
       mealsJson[entry.key] = entry.value.map((e) => e.toJson()).toList();
     }
 
-    return {
-      'date': date,
-      'meals': mealsJson,
-      'summary': summary.toJson(),
-    };
+    return {'date': date, 'meals': mealsJson, 'summary': summary.toJson()};
   }
 
   // Вспомогательный метод для получения всех записей дня
@@ -181,17 +173,11 @@ class DiaryEntriesResponse extends Equatable {
 
   factory DiaryEntriesResponse.fromJson(Map<String, dynamic> json) {
     final daysJson = json['days'] as List<dynamic>? ?? [];
-    return DiaryEntriesResponse(
-      period: Period.fromJson(json['period'] ?? {}),
-      days: daysJson.map((day) => DayData.fromJson(day)).toList(),
-    );
+    return DiaryEntriesResponse(period: Period.fromJson(json['period'] ?? {}), days: daysJson.map((day) => DayData.fromJson(day)).toList());
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'period': period.toJson(),
-      'days': days.map((day) => day.toJson()).toList(),
-    };
+    return {'period': period.toJson(), 'days': days.map((day) => day.toJson()).toList()};
   }
 
   // Вспомогательный метод для получения всех записей за период

@@ -5,11 +5,7 @@ class DiaryEntryItem extends StatelessWidget {
   final DiaryEntry entry;
   final VoidCallback onDelete;
 
-  const DiaryEntryItem({
-    super.key,
-    required this.entry,
-    required this.onDelete,
-  });
+  const DiaryEntryItem({super.key, required this.entry, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +39,7 @@ class DiaryEntryItem extends StatelessWidget {
                     Expanded(
                       child: Text(
                         _getFoodName(entry),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w500,
-                            ),
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -54,13 +48,7 @@ class DiaryEntryItem extends StatelessWidget {
                       itemBuilder: (context) => [
                         const PopupMenuItem(
                           value: 'edit',
-                          child: Row(
-                            children: [
-                              Icon(Icons.edit, size: 18),
-                              SizedBox(width: 8),
-                              Text('Редактировать'),
-                            ],
-                          ),
+                          child: Row(children: [Icon(Icons.edit, size: 18), SizedBox(width: 8), Text('Редактировать')]),
                         ),
                         const PopupMenuItem(
                           value: 'delete',
@@ -90,17 +78,10 @@ class DiaryEntryItem extends StatelessWidget {
                   children: [
                     Text(
                       '${entry.quantity} ${entry.unit}',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                     // TODO: Добавить отображение калорий, когда будет информация о продукте
-                    Text(
-                      '~ ${_calculateCalories()} ккал',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
-                    ),
+                    Text('~ ${_calculateCalories()} ккал', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
                   ],
                 ),
 
@@ -125,9 +106,9 @@ class DiaryEntryItem extends StatelessWidget {
                     child: Text(
                       entry.notes!,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
-                            fontStyle: FontStyle.italic,
-                          ),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.7),
+                        fontStyle: FontStyle.italic,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -143,11 +124,8 @@ class DiaryEntryItem extends StatelessWidget {
   String _getFoodName(DiaryEntry entry) {
     if (entry.customFoodName != null && entry.customFoodName!.isNotEmpty) {
       return entry.customFoodName!;
-    } else if (entry.fdcId != null) {
-      // TODO: Получить название продукта из кэша или API
-      return 'Продукт #${entry.fdcId}';
     } else {
-      return 'Неизвестный продукт';
+      return entry.foodName ?? 'Неизвестный продукт';
     }
   }
 
@@ -189,19 +167,10 @@ class DiaryEntryItem extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: color,
-              fontSize: 12,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 12),
           ),
           const SizedBox(width: 4),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 12,
-            ),
-          ),
+          Text(value, style: const TextStyle(fontSize: 12)),
         ],
       ),
     );
@@ -214,10 +183,7 @@ class DiaryEntryItem extends StatelessWidget {
         title: const Text('Удалить запись?'),
         content: const Text('Вы уверены, что хотите удалить эту запись? Это действие нельзя отменить.'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Отмена'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             child: const Text('Удалить', style: TextStyle(color: Colors.red)),
@@ -231,9 +197,7 @@ class DiaryEntryItem extends StatelessWidget {
 
   void _onEdit(BuildContext context) {
     // TODO: Переход на экран редактирования записи
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Редактирование записи будет реализовано позже')),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Редактирование записи будет реализовано позже')));
   }
 
   void _onDelete(BuildContext context) async {
